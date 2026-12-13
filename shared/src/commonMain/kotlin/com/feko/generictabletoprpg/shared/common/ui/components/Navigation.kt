@@ -20,6 +20,7 @@ import com.feko.generictabletoprpg.shared.common.ui.components.INavigationDestin
 import com.feko.generictabletoprpg.shared.common.ui.components.INavigationDestination.ConditionDetailsDestination
 import com.feko.generictabletoprpg.shared.common.ui.components.INavigationDestination.DiseaseDetailsDestination
 import com.feko.generictabletoprpg.shared.common.ui.components.INavigationDestination.EncounterDestination
+import com.feko.generictabletoprpg.shared.common.ui.components.INavigationDestination.EncounterListDestination
 import com.feko.generictabletoprpg.shared.common.ui.components.INavigationDestination.EquipmentItemDetailsDestination
 import com.feko.generictabletoprpg.shared.common.ui.components.INavigationDestination.EquipmentListDestination
 import com.feko.generictabletoprpg.shared.common.ui.components.INavigationDestination.FeatDetailsDestination
@@ -45,6 +46,7 @@ import com.feko.generictabletoprpg.shared.features.condition.Condition
 import com.feko.generictabletoprpg.shared.features.condition.ui.ConditionDetailsScreen
 import com.feko.generictabletoprpg.shared.features.disease.Disease
 import com.feko.generictabletoprpg.shared.features.disease.ui.DiseaseDetailsScreen
+import com.feko.generictabletoprpg.shared.features.encounter.ui.EncounterListScreen
 import com.feko.generictabletoprpg.shared.features.encounter.ui.EncounterScreen
 import com.feko.generictabletoprpg.shared.features.feat.Feat
 import com.feko.generictabletoprpg.shared.features.feat.ui.FeatDetailsScreen
@@ -160,8 +162,18 @@ fun NavigationHost(
                     )
                 }
 
-            EncounterDestination ->
-                NavEntry(key) { EncounterScreen(onNavigationIconClick) }
+            EncounterListDestination ->
+                NavEntry(key) {
+                    EncounterListScreen(
+                        appViewModel,
+                        onNavigationIconClick
+                    ) { encounterId ->
+                        backStack.add(EncounterDestination(encounterId))
+                    }
+                }
+
+            is EncounterDestination ->
+                NavEntry(key) { EncounterScreen(key.id, onNavigationIconClick) }
 
             is SearchAllDestination ->
                 NavEntry(

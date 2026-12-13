@@ -18,7 +18,10 @@ sealed interface INavigationDestination : NavKey {
     data class TrackerDestination(val id: Long, val name: String) : INavigationDestination
 
     @Serializable
-    data object EncounterDestination : INavigationDestination
+    data object EncounterListDestination : INavigationDestination
+
+    @Serializable
+    data class EncounterDestination(val id: Long) : INavigationDestination
 
     @Serializable
     data class SearchAllDestination(
@@ -76,6 +79,7 @@ sealed interface INavigationDestination : NavKey {
             polymorphic(baseClass = NavKey::class) {
                 subclass(serializer = TrackerGroupsDestination.serializer())
                 subclass(serializer = TrackerDestination.serializer())
+                subclass(serializer = EncounterListDestination.serializer())
                 subclass(serializer = EncounterDestination.serializer())
                 subclass(serializer = SearchAllDestination.serializer())
                 subclass(serializer = ActionDetailsDestination.serializer())

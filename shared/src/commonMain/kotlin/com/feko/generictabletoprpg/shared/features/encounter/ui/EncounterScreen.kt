@@ -32,10 +32,14 @@ import com.feko.generictabletoprpg.shared.common.ui.theme.LocalDimens
 import com.feko.generictabletoprpg.shared.common.ui.theme.columnCount
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+import org.koin.core.parameter.parametersOf
 
 @Composable
-fun EncounterScreen(onNavigationIconClick: () -> Unit) {
-    val viewModel: EncounterViewModel = koinViewModel()
+fun EncounterScreen(
+    id: Long,
+    onNavigationIconClick: () -> Unit
+) {
+    val viewModel: EncounterViewModel = koinViewModel { parametersOf(id) }
     val entries by viewModel.entries.collectAsState(listOf())
     Scaffold(
         Modifier.padding(bottom = LocalDimens.current.paddingMedium),

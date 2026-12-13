@@ -10,8 +10,8 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface InitiativeEntryDao {
 
-    @Query("select * from initiative_entries order by initiative desc")
-    fun getAllSortedByInitiative(): Flow<List<InitiativeEntryEntity>>
+    @Query("select * from initiative_entries where encounterId = :id order by initiative desc")
+    fun getAllSortedByInitiative(id: Long): Flow<List<InitiativeEntryEntity>>
 
     @Insert
     suspend fun insert(entity: InitiativeEntryEntity): Long
@@ -33,4 +33,10 @@ interface InitiativeEntryDao {
 
     @Query("update initiative_entries set isTurnCompleted = (id = :entityId)")
     suspend fun setTurnCompleted(entityId: Long)
+
+    @Query("select round from encounters where id = :encounterId")
+    fun encounterRound(encounterId: Long): Flow<Int>
+
+    @Query("update encounters set round = :round where id = :encounterId")
+    suspend fun setEncounterRound(encounterId: Long, round: Int)
 }

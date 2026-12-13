@@ -1,45 +1,21 @@
 package com.feko.generictabletoprpg.shared.features.tracker.ui
 
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.ListItemDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import com.feko.generictabletoprpg.Res
 import com.feko.generictabletoprpg.cancel
 import com.feko.generictabletoprpg.confirm
-import com.feko.generictabletoprpg.delete
-import com.feko.generictabletoprpg.edit
-import com.feko.generictabletoprpg.export
 import com.feko.generictabletoprpg.name
-import com.feko.generictabletoprpg.shared.common.domain.model.INamed
 import com.feko.generictabletoprpg.shared.common.domain.model.IText
 import com.feko.generictabletoprpg.shared.common.ui.components.AlertDialogBase
 import com.feko.generictabletoprpg.shared.common.ui.components.ConfirmationDialog
 import com.feko.generictabletoprpg.shared.common.ui.components.DialogButton
 import com.feko.generictabletoprpg.shared.common.ui.components.DialogInputField
 import com.feko.generictabletoprpg.shared.common.ui.components.DialogTitle
-import com.feko.generictabletoprpg.shared.common.ui.components.GttrpgContextMenu
 import com.feko.generictabletoprpg.shared.common.ui.components.OutlinedDialogButton
-import com.feko.generictabletoprpg.shared.common.ui.components.deleteIcon
-import com.feko.generictabletoprpg.shared.common.ui.components.editIcon
-import com.feko.generictabletoprpg.shared.common.ui.components.sendToMobileIcon
 import com.feko.generictabletoprpg.shared.features.tracker.model.TrackedThingGroup
-import io.github.vinceglb.filekit.dialogs.compose.SaverResultLauncher
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -51,7 +27,7 @@ fun TrackerGroupsAlertDialog(
         is ITrackerGroupDialog.DeleteDialog ->
             DeleteDialog(
                 dialog.dialogTitle,
-                onConfirm = { viewModel.deleteGroup(dialog.trackedThingGroup) },
+                onConfirm = { viewModel.deleteGroup(dialog.id) },
                 onDialogDismissed = viewModel::dismissDialog
             )
 
@@ -64,60 +40,6 @@ fun TrackerGroupsAlertDialog(
             )
 
         ITrackerGroupDialog.None -> {}
-    }
-}
-
-@Composable
-@Suppress("AssignedValueIsNeverRead")
-fun TrackerGroupListItem(
-    item: TrackedThingGroup,
-    viewModel: TrackerGroupViewModel,
-    fileSaverLauncher: SaverResultLauncher,
-    onTrackerGroupClick: (Long, String) -> Unit
-) {
-    Card(shape = MaterialTheme.shapes.extraLarge) {
-        ListItem(
-            headlineContent = { Text((item as INamed).name) },
-            trailingContent = {
-                var expanded by remember { mutableStateOf(false) }
-                GttrpgContextMenu(
-                    expanded,
-                    onDropdownExpandedStateChanged = { expanded = it }
-                ) {
-                    DropdownMenuItem(
-                        text = { Text(stringResource(Res.string.export)) },
-                        onClick = {
-                            viewModel.export(item, fileSaverLauncher)
-                            expanded = false
-                        },
-                        leadingIcon = {
-                            Icon(sendToMobileIcon, "")
-                        })
-                    DropdownMenuItem(
-                        text = { Text(stringResource(Res.string.edit)) },
-                        onClick = {
-                            viewModel.editItemRequested(item)
-                            expanded = false
-                        },
-                        leadingIcon = {
-                            Icon(editIcon, "")
-                        }
-                    )
-                    DropdownMenuItem(
-                        text = { Text(stringResource(Res.string.delete)) },
-                        onClick = {
-                            viewModel.deleteItemRequested(item)
-                            expanded = false
-                        },
-                        leadingIcon = { Icon(deleteIcon, "") }
-                    )
-                }
-            },
-            modifier = Modifier
-                .fillMaxWidth()
-                .clickable(onClick = { onTrackerGroupClick(item.id, item.name) }),
-            colors = ListItemDefaults.colors(containerColor = CardDefaults.cardColors().containerColor)
-        )
     }
 }
 

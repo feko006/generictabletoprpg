@@ -74,7 +74,7 @@ class TrackerGroupViewModel(
     fun deleteItemRequested(item: TrackedThingGroup) {
         dialog.update {
             ITrackerGroupDialog.DeleteDialog(
-                item,
+                item.id,
                 IText.StringResourceText(Res.string.delete_tracked_group_dialog_title)
             )
         }
@@ -93,10 +93,10 @@ class TrackerGroupViewModel(
         }
     }
 
-    fun deleteGroup(item: TrackedThingGroup) {
+    fun deleteGroup(id: Long) {
         viewModelScope.launch {
             withContext(Dispatchers.Default) {
-                trackedThingGroupDao.delete(item.id)
+                trackedThingGroupDao.delete(id)
             }
         }
     }

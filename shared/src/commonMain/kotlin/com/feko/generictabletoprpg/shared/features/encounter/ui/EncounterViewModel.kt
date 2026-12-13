@@ -15,14 +15,19 @@ import com.feko.generictabletoprpg.shared.features.encounter.InitiativeEntryEnti
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-class EncounterViewModel(private val dao: InitiativeEntryDao) : ViewModel() {
+class EncounterViewModel(
+    private val encounterId: Long,
+    private val dao: InitiativeEntryDao
+) : ViewModel() {
 
-    val entries: Flow<List<InitiativeEntryEntity>> = dao.getAllSortedByInitiative()
+    val entries: Flow<List<InitiativeEntryEntity>> = dao.getAllSortedByInitiative(encounterId)
 
     val dialog: Flow<IEncounterDialog>
         field = MutableStateFlow<IEncounterDialog>(IEncounterDialog.None)
@@ -30,7 +35,8 @@ class EncounterViewModel(private val dao: InitiativeEntryDao) : ViewModel() {
     private var areLairActionsAdded = false
 
     val currentRound: Flow<Int>
-        field = MutableStateFlow(0)
+        field = dao.encounterRound(encounterId)
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
 
     val toastMessage: Flow<ToastMessage?>
         field = MutableStateFlow<ToastMessage?>(null)
@@ -92,7 +98,7 @@ class EncounterViewModel(private val dao: InitiativeEntryDao) : ViewModel() {
     fun showCreateNewDialog() =
         dialog.update {
             IEncounterDialog.EditDialog(
-                InitiativeEntryEntity.Empty,
+                InitiativeEntryEntity.empty(encounterId),
                 isLairActionsButtonVisible = !areLairActionsAdded,
                 IText.StringResourceText(Res.string.add)
             )
@@ -132,7 +138,7 @@ class EncounterViewModel(private val dao: InitiativeEntryDao) : ViewModel() {
 
     fun addLairActions() {
         viewModelScope.launch {
-            dao.insert(InitiativeEntryEntity.createLairActionEntry())
+            dao.insert(InitiativeEntryEntity.createLairActionEntry(encounterId))
         }
     }
 
@@ -156,7 +162,7 @@ class EncounterViewModel(private val dao: InitiativeEntryDao) : ViewModel() {
 
     fun resetInitiative() {
         viewModelScope.launch {
-            currentRound.emit(0)
+            dao.setEncounterRound(encounterId, 0)
             dao.resetInitiative()
             dao.resetAvailableLegendaryActions()
             dao.setCurrentTurn(0L)
@@ -167,7 +173,7 @@ class EncounterViewModel(private val dao: InitiativeEntryDao) : ViewModel() {
     fun startInitiative() {
         viewModelScope.launch {
             val entries = entries.first()
-            currentRound.emit(1)
+            dao.setEncounterRound(encounterId, 1)
             dao.setCurrentTurn(entries.first().id)
         }
     }
@@ -236,7 +242,7 @@ class EncounterViewModel(private val dao: InitiativeEntryDao) : ViewModel() {
         val indexOfNextEntry = (indexOfCurrentEntry + 1) % entries.size
         val isNewRound = indexOfNextEntry == 0
         if (isNewRound) {
-            currentRound.emit(currentRound.value + 1)
+            dao.setEncounterRound(encounterId, currentRound.value + 1)
             dao.resetAvailableLegendaryActions()
         }
         dao.setCurrentTurn(entries[indexOfNextEntry].id)

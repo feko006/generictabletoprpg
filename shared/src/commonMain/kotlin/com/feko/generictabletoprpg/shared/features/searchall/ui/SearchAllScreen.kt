@@ -1,11 +1,9 @@
 package com.feko.generictabletoprpg.shared.features.searchall.ui
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.windowInsetsBottomHeight
@@ -96,19 +94,17 @@ fun SearchAllScreen(
                     val isSelected = item in selectedItems
                     OverviewItem(
                         item,
-                        Modifier
-                            .fillMaxWidth()
-                            .clickable {
-                                if (isStartedForResult) {
-                                    if (isSelected) {
-                                        selectedItems.remove(item)
-                                    } else {
-                                        selectedItems.add(item)
-                                    }
+                        onClick = {
+                            if (isStartedForResult) {
+                                if (isSelected) {
+                                    selectedItems.remove(item)
                                 } else {
-                                    onOpenDetails(item)
+                                    selectedItems.add(item)
                                 }
-                            },
+                            } else {
+                                onOpenDetails(item)
+                            }
+                        },
                         isHighlighted = isSelected
                     )
                 },

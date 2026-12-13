@@ -60,7 +60,10 @@ data class InitiativeEntryEntity(
         availableLegendaryActions >= count && !hasTurn && !isLairAction
 
     companion object {
-        val Empty = InitiativeEntryEntity(0L, "", 0, 0, 0, 0, 0, 0, 0, false, false, false, 0)
-        fun createLairActionEntry(): InitiativeEntryEntity = Empty.copy(initiative = 20)
+        fun empty(encounterId: Long) =
+            InitiativeEntryEntity(0L, "", 0, 0, 0, 0, 0, 0, 0, false, false, false, encounterId)
+
+        fun createLairActionEntry(encounterId: Long): InitiativeEntryEntity =
+            empty(encounterId).copy(initiative = 20)
     }
 }

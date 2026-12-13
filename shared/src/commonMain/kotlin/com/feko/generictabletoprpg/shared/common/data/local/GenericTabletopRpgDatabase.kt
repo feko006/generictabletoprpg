@@ -56,7 +56,7 @@ import com.feko.generictabletoprpg.shared.features.weapon.WeaponEntity
         MagicItemEntity::class,
         EncounterEntity::class
     ],
-    version = 18,
+    version = 19,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
         AutoMigration(from = 2, to = 3),
@@ -74,7 +74,8 @@ import com.feko.generictabletoprpg.shared.features.weapon.WeaponEntity
         AutoMigration(from = 14, to = 15),
         AutoMigration(from = 15, to = 16),
         AutoMigration(from = 16, to = 17, spec = MigrationSpec16To17::class),
-        AutoMigration(from = 17, to = 18)
+        AutoMigration(from = 17, to = 18),
+        AutoMigration(from = 18, to = 19)
     ]
 )
 @ConstructedBy(AppDatabaseConstructor::class)

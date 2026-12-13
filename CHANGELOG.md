@@ -17,9 +17,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.6.0]
 
+### Known Issues
+
+- Toast messages appear behind dialogs, for example, when casting a spell with a higher level spell
+  slot
+
 ### Added
 
 - Support for importing all content via JSON
+- Support for multiple independent encounters
 
 ### Fixed
 

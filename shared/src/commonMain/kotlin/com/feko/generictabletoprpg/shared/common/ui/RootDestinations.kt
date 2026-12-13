@@ -25,9 +25,9 @@ enum class RootDestinations(
         INavigationDestination.TrackerGroupsDestination,
         dashboardIcon.asIcon()
     ),
-    Encounter(
+    Encounters(
         Res.string.encounters,
-        INavigationDestination.EncounterDestination,
+        INavigationDestination.EncounterListDestination,
         Res.drawable.swords.asIcon()
     ),
     SearchAll(

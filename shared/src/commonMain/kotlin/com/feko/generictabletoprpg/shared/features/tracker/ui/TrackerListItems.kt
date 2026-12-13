@@ -1,7 +1,5 @@
 package com.feko.generictabletoprpg.shared.features.tracker.ui
 
-import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -33,14 +31,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.scale
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.feko.generictabletoprpg.Res
 import com.feko.generictabletoprpg.book_4_spark
@@ -49,8 +44,8 @@ import com.feko.generictabletoprpg.proficiency_bonus
 import com.feko.generictabletoprpg.shared.common.domain.asSignedString
 import com.feko.generictabletoprpg.shared.common.ui.components.GttrpgContextMenu
 import com.feko.generictabletoprpg.shared.common.ui.components.dragIcon
+import com.feko.generictabletoprpg.shared.common.ui.components.draggableEffects
 import com.feko.generictabletoprpg.shared.common.ui.components.draggableHandle
-import com.feko.generictabletoprpg.shared.common.ui.components.longPressDraggableHandle
 import com.feko.generictabletoprpg.shared.common.ui.theme.LocalDimens
 import com.feko.generictabletoprpg.shared.common.ui.theme.Typography
 import com.feko.generictabletoprpg.shared.common.ui.theme.compactDimens
@@ -79,31 +74,13 @@ fun TrackedThingListItem(
     onItemClicked: () -> Unit = {},
     content: @Composable () -> Unit
 ) {
-    val targetElevation: Dp
-    val targetScale: Float
-    if (isDragged) {
-        targetElevation = 16.dp
-        targetScale = 1.05f
-    } else {
-        targetElevation = 0.dp
-        targetScale = 1f
-    }
-    val elevation =
-        animateDpAsState(targetElevation, label = "Tracked thing dragging elevation")
-    val scale =
-        animateFloatAsState(targetScale, label = "Tracked thing dragging scale")
-    val hapticFeedback = LocalHapticFeedback.current
     ElevatedCard(
         onClick = onItemClicked,
         Modifier
             .fillMaxWidth()
-            .scale(scale.value)
-            .longPressDraggableHandle(scope, hapticFeedback, interactionSource)
-            .shadow(elevation.value),
+            .draggableEffects(isDragged, scope, interactionSource),
         interactionSource = interactionSource
-    ) {
-        content()
-    }
+    ) { content() }
 }
 
 @Composable

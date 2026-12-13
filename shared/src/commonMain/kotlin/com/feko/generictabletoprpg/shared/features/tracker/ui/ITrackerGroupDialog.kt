@@ -17,7 +17,7 @@ sealed interface ITrackerGroupDialog {
 
     @Immutable
     data class DeleteDialog(
-        val trackedThingGroup: TrackedThingGroup,
+        val id: Long,
         val dialogTitle: IText
     ) : ITrackerGroupDialog
 }

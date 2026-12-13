@@ -1,6 +1,5 @@
 package com.feko.generictabletoprpg.shared.features.tracker.ui
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridItemScope
 import androidx.compose.material3.Icon
@@ -156,7 +155,7 @@ fun LazyStaggeredGridItemScope.TrackerListItem(
             else null
         OverviewItem(
             item,
-            Modifier.clickable(onClick = { onOpenDetails(item) }),
+            onClick = { onOpenDetails(item) },
             supportingText = supportingText
         )
     }

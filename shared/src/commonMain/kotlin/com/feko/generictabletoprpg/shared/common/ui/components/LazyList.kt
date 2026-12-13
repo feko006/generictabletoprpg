@@ -1,7 +1,6 @@
 package com.feko.generictabletoprpg.shared.common.ui.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -34,7 +33,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.Dp
@@ -164,46 +162,6 @@ fun <TViewModel, T> SearchableReorderableLazyItems(
     }
 }
 
-fun Modifier.draggableHandle(
-    scope: ReorderableCollectionItemScope,
-    hapticFeedback: HapticFeedback,
-    interactionSource: MutableInteractionSource?
-) = run {
-    with(scope) {
-        draggableHandle(
-            onDragStarted = {
-                hapticFeedback.performHapticFeedback(
-                    HapticFeedbackType.GestureThresholdActivate
-                )
-            },
-            onDragStopped = {
-                hapticFeedback.performHapticFeedback(HapticFeedbackType.GestureEnd)
-            },
-            interactionSource = interactionSource
-        )
-    }
-}
-
-fun Modifier.longPressDraggableHandle(
-    scope: ReorderableCollectionItemScope,
-    hapticFeedback: HapticFeedback,
-    interactionSource: MutableInteractionSource?
-) = run {
-    with(scope) {
-        longPressDraggableHandle(
-            onDragStarted = {
-                hapticFeedback.performHapticFeedback(
-                    HapticFeedbackType.GestureThresholdActivate
-                )
-            },
-            onDragStopped = {
-                hapticFeedback.performHapticFeedback(HapticFeedbackType.GestureEnd)
-            },
-            interactionSource = interactionSource
-        )
-    }
-}
-
 @Composable
 private fun <TViewModel, T> SearchableLazyItemsLayout(
     viewModel: TViewModel,
@@ -272,11 +230,14 @@ fun NoItemsIndicator() {
 @Composable
 fun <T> LazyStaggeredGridItemScope.OverviewItem(
     item: T,
-    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
     isHighlighted: Boolean = false,
     supportingText: IText? = null
 ) {
-    Card(shape = MaterialTheme.shapes.extraLarge) {
+    Card(
+        onClick,
+        shape = MaterialTheme.shapes.extraLarge
+    ) {
         Box {
             ListItem(
                 headlineContent = { Text((item as INamed).name) },
@@ -300,7 +261,9 @@ fun <T> LazyStaggeredGridItemScope.OverviewItem(
                         Icon(doneIcon, "")
                     }
                 },
-                modifier = modifier.animateItem(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .animateItem(),
                 colors = ListItemDefaults.colors(containerColor = CardDefaults.cardColors().containerColor)
             )
             if (isHighlighted) {
